@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAIstorier</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Transparent Drag Region with Logo -->
+        <div class="drag-overlay pywebview-drag-region">
+            <div class="app-logo">
+                <img src="book.png" alt="Logo" style="width: 24px; height: 24px; object-fit: contain; border-radius: 4px;">
+                <span>HAIstorier</span>
+            </div>
+        </div>
+        
+        <!-- Floating Window Controls (Right side) -->
+        <div class="floating-controls">
+            <button class="win-btn minimize" id="win-minimize" title="Згорнути" data-i18n-title="win_minimize">
+                <svg width="12" height="2" viewBox="0 0 12 2" fill="currentColor"><rect width="12" height="2" rx="0.5"/></svg>
+            </button>
+            <button class="win-btn maximize" id="win-maximize" title="На весь екран" data-i18n-title="win_maximize">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1" y="1" width="10" height="10" rx="1"/></svg>
+            </button>
+            <button class="win-btn close" id="win-close" title="Закрити" data-i18n-title="win_close">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M1 1L11 11M11 1L1 11"/></svg>
+            </button>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2 data-i18n="sidebar_my_books">Мої Книги</h2>
+                <button id="new-book-btn" class="secondary-btn" data-i18n="sidebar_new_book">+ Створити історію</button>
+            </div>
+            <div class="book-list" id="book-list">
+                <!-- Books injected here via JS -->
+            </div>
+            
+            <!-- Global Settings Button -->
+            <div class="sidebar-footer">
+                <button id="settings-btn" class="settings-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                    <span data-i18n="sidebar_settings">Налаштування</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="main-content">
+            
+            <!-- Settings Screen -->
+            <div id="settings-screen" class="screen">
+                <header>
+                    <h1 id="settings-title-text"><span data-i18n="settings_title">Налаштування</span> <span class="accent">.</span></h1>
+                    <p class="subtitle" data-i18n="settings_subtitle">Глобальні параметри програми</p>
+                </header>
+                
+                <div class="form-container scrollable-form">
+                    <div class="input-group">
+                        <label data-i18n="settings_api_key">Gemini API Key</label>
+                        <div class="api-key-container">
+                            <input type="password" id="set-api-key" placeholder="Введіть ваш ключ..." data-i18n-placeholder="settings_api_key_placeholder" readonly>
+                            <button id="api-edit-btn" class="icon-btn secondary-icon" title="Редагувати">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                            </button>
+                            <button id="api-save-btn" class="icon-btn" style="display: none;" title="Зберегти">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            </button>
+                            <button id="api-cancel-btn" class="icon-btn secondary-icon" style="display: none;" title="Скасувати">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label><span data-i18n="settings_creativity">Креативність ШІ (Температура)</span>: <span id="temp-val-display">1.0</span></label>
+                        <input type="range" id="set-temp" min="0" max="2" step="0.1" value="1.0">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">
+                            <span data-i18n="settings_creativity_logic">Сувора логіка</span>
+                            <span data-i18n="settings_creativity_balanced">Збалансовано</span>
+                            <span data-i18n="settings_creativity_madness">Божевілля</span>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-i18n="settings_font_size">Розмір шрифту</label>
+                        <select id="set-font">
+                            <option value="small" data-i18n="settings_font_small">Дрібний</option>
+                            <option value="normal" selected data-i18n="settings_font_normal">Нормальний</option>
+                            <option value="large" data-i18n="settings_font_large">Великий</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-i18n="settings_language">Мова (Language)</label>
+                        <select id="set-language">
+                            <option value="uk">Українська</option>
+                            <option value="en" selected>English</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Setup Screen -->
+            <div id="setup-screen" class="screen active">
+                <header>
+                    <h1 id="setup-title-text"><span data-i18n="setup_title">Новий Всесвіт</span> <span class="accent">.</span></h1>
+                    <p class="subtitle" id="setup-subtitle" data-i18n="setup_subtitle">Налаштуйте деталі вашої майбутньої книги</p>
+                </header>
+                
+                <div class="form-container scrollable-form">
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label data-i18n="setup_book_title">Назва історії</label>
+                            <input type="text" id="cfg-title" placeholder="Моя епічна історія" data-i18n-placeholder="setup_book_title_placeholder">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="setup_genre">Жанр</label>
+                            <input type="text" id="cfg-genre" placeholder="Наукова фантастика, Фентезі..." data-i18n-placeholder="setup_genre_placeholder">
+                        </div>
+                    </div>
+                    
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label data-i18n="setup_tone">Тон та Атмосфера</label>
+                            <input type="text" id="cfg-tone" placeholder="Похмурий, веселий, напружений..." data-i18n-placeholder="setup_tone_placeholder">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="setup_style">Стиль оповіді</label>
+                            <select id="cfg-style">
+                                <option value="Від 1-ї особи" data-i18n="setup_style_1st">Від 1-ї особи</option>
+                                <option value="Від 3-ї особи" data-i18n="setup_style_3rd">Від 3-ї особи</option>
+                                <option value="Щоденник" data-i18n="setup_style_diary">Щоденник</option>
+                                <option value="Як п'єса" data-i18n="setup_style_play">Як п'єса</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="input-group">
+                            <label data-i18n="setup_pacing">Темп розповіді (Pacing)</label>
+                            <input type="text" id="cfg-pacing" placeholder="Повільний розвиток, швидкий екшен..." data-i18n-placeholder="setup_pacing_placeholder">
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="setup_setting">Сетинг (Час та місце)</label>
+                            <input type="text" id="cfg-setting" placeholder="Неоновий Токіо, 2154 рік" data-i18n-placeholder="setup_setting_placeholder">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-i18n="setup_rules">Специфічні правила світу (World Rules)</label>
+                        <textarea id="cfg-rules" placeholder="Наприклад: Магія заборонена, або гравітація працює навпаки..." data-i18n-placeholder="setup_rules_placeholder" rows="2"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-i18n="setup_synopsis">Введення / Синопсис (для ШІ)</label>
+                        <textarea id="cfg-synopsis" placeholder="Короткий опис лору, про що історія, глобальний конфлікт, щоб ШІ одразу розумів контекст..." data-i18n-placeholder="setup_synopsis_placeholder" rows="2"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-i18n="setup_scenario">Початковий Сценарій</label>
+                        <textarea id="cfg-scenario" placeholder="Головний герой прокидається у пустелі і нічого не пам'ятає..." data-i18n-placeholder="setup_scenario_placeholder" rows="3"></textarea>
+                    </div>
+
+                    <!-- Dynamic Characters -->
+                    <div class="characters-section">
+                        <div class="char-header">
+                            <label data-i18n="setup_chars_title">Персонажі</label>
+                            <button id="add-char-btn" class="small-btn" data-i18n="setup_add_char">+ Додати персонажа</button>
+                        </div>
+                        <div id="characters-container">
+                            <!-- Character forms injected here -->
+                        </div>
+                    </div>
+                    
+                    <button id="start-btn" class="primary-btn mt-4">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                        <span id="start-btn-text" data-i18n="setup_start_btn">Розпочати написання</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Story Screen -->
+            <div id="story-screen" class="screen">
+                <div class="story-layout">
+                    <div class="story-main">
+                        <div class="story-top-panel">
+                            <h2 id="current-book-title">Назва книги</h2>
+                            <button id="toggle-sidebar-btn" class="icon-btn secondary-icon" style="width: 36px; height: 36px; border-radius: 10px;" title="Показати/Сховати Пам'ять ШІ" data-i18n-title="story_toggle_sidebar">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="15" y1="3" x2="15" y2="21"></line>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <div id="story-container" class="story-container">
+                            <!-- Story segments and choices -->
+                        </div>
+                        
+                        <div class="input-area" id="input-area-container">
+                            <textarea id="user-input" placeholder="Що відбувається далі? (або оберіть варіант вище)..." data-i18n-placeholder="story_input_placeholder" rows="1"></textarea>
+                            <button id="send-btn" class="icon-btn" title="Відправити" data-i18n-title="story_send_btn">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 2L11 13M22 2L15 22L11 13M11 13L2 9L22 2"/>
+                                </svg>
+                            </button>
+                        </div>
+                        
+                        <button id="scroll-bottom-btn" class="scroll-bottom-btn hidden" title="Прокрутити вниз" data-i18n-title="story_scroll_bottom">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <polyline points="19 12 12 19 5 12"></polyline>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="story-right-sidebar" id="story-right-sidebar">
+                        <div class="toc-panel" id="toc-panel">
+                            <div class="annotation-header">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 5px; vertical-align: text-bottom; stroke-linecap: round; stroke-linejoin: round;">
+                                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                                </svg>
+                                <span data-i18n="sidebar_toc">Зміст</span>
+                            </div>
+                            <div id="toc-container" class="toc-container">
+                                <div class="toc-empty" data-i18n="sidebar_toc_empty">Глави ще не створені...</div>
+                            </div>
+                        </div>
+
+                        <div class="annotation-panel">
+                            <div class="annotation-header">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 5px; vertical-align: text-bottom; stroke-linecap: round; stroke-linejoin: round;">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                                </svg>
+                                <span data-i18n="sidebar_memory">ПАМ'ЯТЬ ШІ (АНОТАЦІЯ)</span>
+                            </div>
+                            <div id="current-annotation" class="annotation-text" data-i18n="sidebar_memory_loading">Завантаження...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal -->
+    <div id="confirm-modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-title" data-i18n="modal_title_delete">Підтвердження</h3>
+            <p id="modal-desc" data-i18n="modal_text_delete">Ви впевнені?</p>
+            <div class="modal-actions">
+                <button id="modal-cancel" class="small-btn" data-i18n="modal_cancel">Скасувати</button>
+                <button id="modal-confirm" class="small-btn danger" data-i18n="modal_confirm">Так, видалити</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

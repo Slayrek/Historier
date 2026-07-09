@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAIstorier - AI Interactive Book Writer</title>
+    <link rel="icon" type="image/x-icon" href="/logo.ico" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    
+    <header>
+      <div class="logo">HAIstorier</div>
+      <nav>
+        <a href="#how-it-works" data-i18n="nav_how_it_works">How it works</a>
+        <a href="#features" data-i18n="nav_features">Features</a>
+        <div class="lang-switch">
+          <button id="lang-en" class="active">EN</button>
+          <span>/</span>
+          <button id="lang-uk">UA</button>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section class="hero" id="hero">
+        <canvas id="bg-canvas"></canvas>
+        <div class="hero-content">
+          <h1>
+            <span data-i18n="hero_title_1">Write your</span> 
+            <span class="neon-text" data-i18n="hero_title_2">Universe</span>
+          </h1>
+          <p data-i18n="hero_desc">Create interactive AI-driven stories with deep memory and world-building capabilities.</p>
+          <a href="https://github.com/KTROOM/HAIstorier/releases/latest" class="cta-btn" target="_blank">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px; vertical-align:middle;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span data-i18n="hero_download">Download for Windows</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- PROBLEM VS SOLUTION -->
+      <section id="problem" class="problem-section">
+        <h2 class="section-title" data-i18n="prob_title">Why HAIstorier?</h2>
+        <div class="problem-grid">
+          <div class="prob-card bad" data-tilt>
+            <div class="prob-icon bad-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            </div>
+            <h3 data-i18n="prob_bad_title">Standard AI Chatbots</h3>
+            <p data-i18n="prob_bad_desc">Web interfaces like standard Gemini aren't built for infinite novels. After a few chapters, they forget your protagonist's name, the rules of your world, and the plot direction.</p>
+          </div>
+          <div class="prob-card good" data-tilt>
+            <div class="prob-icon good-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            <h3 data-i18n="prob_good_title">HAIstorier Memory Engine</h3>
+            <p data-i18n="prob_good_desc">Built specifically for interactive fiction. It automatically summarizes past events into a dedicated 'Memory' block, sending it to Gemini with every request. Your lore is never forgotten.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section id="how-it-works" class="how-it-works">
+        <h2 class="section-title" data-i18n="hiw_title">How it works</h2>
+        <div class="steps-grid">
+          <div class="step-card" data-tilt>
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="16"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="hiw_step1_title">1. Setup World</h3>
+            <p data-i18n="hiw_step1_desc">Define genre, tone, setting, and world rules. Bring characters to life.</p>
+          </div>
+          <div class="step-card" data-tilt>
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="hiw_step2_title">2. Co-Write</h3>
+            <p data-i18n="hiw_step2_desc">The AI generates the plot. You choose the next steps or type your own actions.</p>
+          </div>
+          <div class="step-card" data-tilt>
+            <div class="step-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="hiw_step3_title">3. Experience</h3>
+            <p data-i18n="hiw_step3_desc">Enjoy an infinite novel where the AI remembers everything.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- UX SECTION -->
+      <section id="ux" class="ux-section">
+        <div class="ux-content">
+          <h2 class="section-title" data-i18n="ux_title">Designed for Writers</h2>
+          <p class="ux-subtitle" data-i18n="ux_desc">We stripped away the complexity of prompt engineering. You get a clean, distraction-free interface where you can focus on the story.</p>
+          <div class="ux-grid">
+            <div class="ux-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ccff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+              <div>
+                <h4 data-i18n="ux_card1_title">Distraction-Free UI</h4>
+                <p data-i18n="ux_card1_desc">Dark mode, beautiful typography, and intuitive controls.</p>
+              </div>
+            </div>
+            <div class="ux-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ccff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>
+              <div>
+                <h4 data-i18n="ux_card2_title">Seamless Prompts</h4>
+                <p data-i18n="ux_card2_desc">No need to write 'Act as a writer' ever again. The app formats everything.</p>
+              </div>
+            </div>
+            <div class="ux-item">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ccff00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+              <div>
+                <h4 data-i18n="ux_card3_title">Instant Saves</h4>
+                <p data-i18n="ux_card3_desc">Never lose a single word with instant local autosaves.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- FEATURES -->
+      <section id="features" class="features">
+        <h2 class="section-title" data-i18n="feat_title">Core Features</h2>
+        <div class="features-grid">
+          
+          <div class="glass-card" data-tilt>
+            <div class="feat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_memory_title">Infinite AI Memory</h3>
+            <p data-i18n="feat_memory_desc">HAIstorier constantly summarizes previous chapters, allowing the AI to remember your lore without token limits.</p>
+          </div>
+
+          <div class="glass-card" data-tilt>
+            <div class="feat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_custom_title">Deep Customization</h3>
+            <p data-i18n="feat_custom_desc">Control the AI creativity (Temperature), genre, narrative perspective, and general pacing of your story.</p>
+          </div>
+
+          <div class="glass-card" data-tilt>
+            <div class="feat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_rules_title">World Rules</h3>
+            <p data-i18n="feat_rules_desc">Establish strict laws of physics, magic, or society. The AI respects your global rules during plot generation.</p>
+          </div>
+
+          <div class="glass-card" data-tilt>
+            <div class="feat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_chars_title">Character Management</h3>
+            <p data-i18n="feat_chars_desc">Add unlimited characters, assign their roles, personalities, and backgrounds for consistent interactions.</p>
+          </div>
+
+          <div class="glass-card" data-tilt>
+            <div class="feat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 16 16 12 12 8"></polyline>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_branching_title">Branching Narrative</h3>
+            <p data-i18n="feat_branching_desc">Choose from multiple AI-generated directions, or write your own custom action to steer the plot entirely.</p>
+          </div>
+
+          <div class="glass-card" data-tilt>
+            <div class="feat-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                <polyline points="7 3 7 8 15 8"></polyline>
+              </svg>
+            </div>
+            <h3 data-i18n="feat_save_title">Local Save & Edit</h3>
+            <p data-i18n="feat_save_desc">Your books are saved locally. You can have multiple universes and jump between them at any time.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FAQ SECTION -->
+      <section id="faq" class="faq-section">
+        <h2 class="section-title" data-i18n="faq_title">Frequently Asked Questions</h2>
+        <div class="faq-grid">
+          <div class="faq-item" data-tilt>
+            <h3 data-i18n="faq_1_q">Is it really free?</h3>
+            <p data-i18n="faq_1_a">Yes! HAIstorier is an open-source project. You just need to provide your own Gemini API key (which has a generous free tier).</p>
+          </div>
+          <div class="faq-item" data-tilt>
+            <h3 data-i18n="faq_2_q">Do I need a powerful PC?</h3>
+            <p data-i18n="faq_2_a">Not at all. The heavy AI lifting is done by Google's Gemini servers. If your PC runs a modern OS, it will run HAIstorier flawlessly.</p>
+          </div>
+          <div class="faq-item" data-tilt>
+            <h3 data-i18n="faq_3_q">Can I write in any language?</h3>
+            <p data-i18n="faq_3_a">Absolutely. Gemini understands and generates text in dozens of languages. You can set your universe up in any language.</p>
+          </div>
+          <div class="faq-item" data-tilt>
+            <h3 data-i18n="faq_4_q">Where are my stories saved?</h3>
+            <p data-i18n="faq_4_a">All your universes and books are saved securely as local JSON files right on your own computer. No cloud databases, 100% privacy.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="final-cta">
+        <h2 data-i18n="cta_title">Ready to start your journey?</h2>
+        <p data-i18n="cta_subtitle">Download HAIstorier today and bring your universe to life.</p>
+        <a href="https://github.com/KTROOM/HAIstorier/releases/latest" class="cta-btn big-btn" target="_blank" data-i18n="cta_btn">Get Started for Free</a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <div class="logo">HAIstorier</div>
+        <p data-i18n="footer_copy">&copy; 2026 HAIstorier Project. Made for Interactive Fiction.</p>
+      </div>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

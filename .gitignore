@@ -1,0 +1,17 @@
+# PyInstaller folders and files
+dist/
+build/
+*.spec
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Website dependencies and build output
+website/node_modules/
+website/dist/
+
+# Env
+.env
+venv/
+env/

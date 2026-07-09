@@ -1,0 +1,3 @@
+pywebview
+google-generativeai
+python-dotenv
